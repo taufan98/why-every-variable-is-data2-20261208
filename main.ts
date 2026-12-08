@@ -8,7 +8,7 @@
  * output, so it is deterministic and gate-valid (1-200 UTF-8 chars).
  */
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const LINE =
   "I renamed every variable to data2 because there are only two hard " +
@@ -21,6 +21,11 @@ function main(): void {
   }
   mkdirSync("/output", { recursive: true });
   writeFileSync("/output/entry.txt", LINE + "\n", "utf8");
+  // Verify the write: the file must hold exactly the line, nothing else.
+  const written = readFileSync("/output/entry.txt", "utf8");
+  if (written !== LINE + "\n") {
+    throw new Error("entry.txt does not match the line");
+  }
 }
 
 main();
